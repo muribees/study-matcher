@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Group Matcher</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">📚 Study Matcher</h1>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#register" class="nav-link">Register</a></li>
+                <li><a href="#find-matches" class="nav-link">Find Matches</a></li>
+                <li><a href="#groups" class="nav-link">Study Groups</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Find Your Perfect Study Group</h2>
+                <p>Connect with classmates who share your subjects, schedule, and learning style</p>
+                <button class="btn btn-primary" onclick="showSection('register')">Get Started</button>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🎯 Smart Matching</h3>
+                    <p>Our algorithm finds students with similar subjects and schedules</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📅 Schedule Sync</h3>
+                    <p>Automatically find times that work for everyone</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💬 Group Chat</h3>
+                    <p>Coordinate with your study group easily</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register" class="section">
+            <h2>Create Your Profile</h2>
+            <form id="registrationForm" class="form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="grade">Grade Level:</label>
+                    <select id="grade" name="grade" required>
+                        <option value="">Select Grade</option>
+                        <option value="9">9th Grade</option>
+                        <option value="10">10th Grade</option>
+                        <option value="11">11th Grade</option>
+                        <option value="12">12th Grade</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Subjects (select all that apply):</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="subjects" value="Math"> Math</label>
+                        <label><input type="checkbox" name="subjects" value="Science"> Science</label>
+                        <label><input type="checkbox" name="subjects" value="English"> English</label>
+                        <label><input type="checkbox" name="subjects" value="History"> History</label>
+                        <label><input type="checkbox" name="subjects" value="Spanish"> Spanish</label>
+                        <label><input type="checkbox" name="subjects" value="French"> French</label>
+                        <label><input type="checkbox" name="subjects" value="Computer Science"> Computer Science</label>
+                        <label><input type="checkbox" name="subjects" value="Art"> Art</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Available Times:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="availability" value="Monday After School"> Monday After School</label>
+                        <label><input type="checkbox" name="availability" value="Tuesday After School"> Tuesday After School</label>
+                        <label><input type="checkbox" name="availability" value="Wednesday After School"> Wednesday After School</label>
+                        <label><input type="checkbox" name="availability" value="Thursday After School"> Thursday After School</label>
+                        <label><input type="checkbox" name="availability" value="Friday After School"> Friday After School</label>
+                        <label><input type="checkbox" name="availability" value="Saturday Morning"> Saturday Morning</label>
+                        <label><input type="checkbox" name="availability" value="Saturday Afternoon"> Saturday Afternoon</label>
+                        <label><input type="checkbox" name="availability" value="Sunday Morning"> Sunday Morning</label>
+                        <label><input type="checkbox" name="availability" value="Sunday Afternoon"> Sunday Afternoon</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="learning_style">Learning Style:</label>
+                    <select id="learning_style" name="learning_style" required>
+                        <option value="">Select Style</option>
+                        <option value="Visual">Visual (diagrams, charts)</option>
+                        <option value="Auditory">Auditory (discussion, explaining)</option>
+                        <option value="Reading/Writing">Reading/Writing (notes, summaries)</option>
+                        <option value="Kinesthetic">Kinesthetic (hands-on, practice)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        </section>
+
+        <!-- Find Matches Section -->
+        <section id="find-matches" class="section">
+            <h2>Find Study Partners</h2>
+            <div class="match-form">
+                <select id="matchSubject" class="form-control">
+                    <option value="">Select Subject to Study</option>
+                    <option value="Math">Math</option>
+                    <option value="Science">Science</option>
+                    <option value="English">English</option>
+                    <option value="History">History</option>
+                    <option value="Spanish">Spanish</option>
+                    <option value="French">French</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Art">Art</option>
+                </select>
+                <button onclick="findMatches()" class="btn btn-primary">Find Matches</button>
+            </div>
+
+            <div id="matchResults" class="match-results"></div>
+        </section>
+
+        <!-- Study Groups Section -->
+        <section id="groups" class="section">
+            <h2>Active Study Groups</h2>
+            <button onclick="loadGroups()" class="btn btn-secondary">Refresh Groups</button>
+            <div id="groupsList" class="groups-list"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2024 Study Group Matcher - Built for Students, By Students</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
